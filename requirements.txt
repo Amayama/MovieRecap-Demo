@@ -1,0 +1,8 @@
+gradio
+pysrt
+pydantic
+edge-tts
+PyYAML
+python-dotenv
+openai
+pytest
