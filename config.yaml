@@ -1,0 +1,33 @@
+model:
+  model_name: "${MODEL_NAME}"
+  max_retries: 2
+
+video:
+  sampling_interval: 30
+  frame_max_size: 768
+  output_width: 1280
+  output_height: 720
+  output_fps: 30
+  output_codec: libx264
+
+recap:
+  target_ratio: 0.05
+  language: en-US
+  preferred_min_events: 20
+  preferred_max_events: 40
+  estimated_words_per_minute: 150
+  word_budget_factor: 0.95
+
+tts:
+  voice: en-US-GuyNeural
+  rate: "+0%"
+
+alignment:
+  preferred_min_clip_duration: 2.0
+  allow_clip_expansion: true
+  allow_video_slowdown: true
+  min_playback_speed: 0.85
+
+output:
+  directory: outputs
+  burn_subtitles: true

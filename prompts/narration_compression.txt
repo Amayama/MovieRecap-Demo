@@ -1,0 +1,7 @@
+Shorten the English narration of the provided recap events to fit the
+specified duration and word budget. Preserve all event IDs, event order,
+main characters, essential plot developments, causal relationships,
+and the ending. Remove redundant details first. Do not add new facts or
+change the meaning of the supported narration. Return the revised English
+narration for each event in JSON, formatted as
+{"events": [{"event_id": 0, "narration": "..."}]}.
