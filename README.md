@@ -1,8 +1,8 @@
 # MovieRecap-Demo
 
-Movie + subtitles in, narrated English recap video out. Minimal implementation of
-`movie_recap_technical_design_v1.1` (Phase 1 + Phase 2: full subtitles and sparse frames
-go into one multimodal call).
+Movie (+ optional subtitles) in, narrated English recap video out. Minimal implementation of
+`movie_recap_technical_design_v1.1` (Phase 1 + Phase 2), supporting three model input modes
+for ablation/comparison: `frames`, `subtitles`, and `frames_and_subtitles`.
 
 ## Setup
 
@@ -18,9 +18,11 @@ cp .env.example .env   # OPENAI_API_KEY, OPENAI_BASE_URL, MODEL_NAME (any OpenAI
 ## Run
 
 ```bash
-python app.py                           # Gradio UI
-python pipeline.py movie.mkv movie.srt  # CLI, prints the job directory
-pytest                                  # unit tests (need ffmpeg, no network)
+python app.py                                                     # Gradio UI
+python pipeline.py movie.mkv movie.srt                            # CLI (default: frames_and_subtitles)
+python pipeline.py movie.mkv --input-mode frames                  # Frames only (subtitles optional)
+python pipeline.py movie.mkv -s movie.srt --input-mode subtitles  # Subtitles only (still cuts recap.mp4)
+pytest                                                            # unit tests (need ffmpeg, no network)
 ```
 
 Each run writes `outputs/<job_id>/`: `recap.mp4`, `events.json`, `narration.txt`, `recap.srt`,

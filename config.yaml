@@ -11,6 +11,7 @@ video:
   output_codec: libx264
 
 recap:
+  input_mode: frames_and_subtitles
   target_ratio: 0.05
   language: en-US
   preferred_min_events: 20
